@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForoHub - Página Principal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #e6ffe6;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        h1 {
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 20px; /* Espacio entre contenedores */
+        }
+        #topics-list {
+            margin-top: 20px;
+            text-align: left;
+            width: 100%;
+        }
+        .topic-item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .topic-item h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .topic-item p {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .logout-button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .logout-button:hover {
+            background-color: #c82333;
+        }
+
+        /* Estilos para el formulario de creación de tópicos */
+        .create-topic-form input[type="text"],
+        .create-topic-form textarea {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .create-topic-form button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .create-topic-form button:hover {
+            background-color: #218838;
+        }
+        #create-topic-message {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>¡Bienvenido a ForoHub!</h1>
+
+    <!-- Contenedor para crear nuevo tópico -->
+    <div class="container">
+        <h2>Crear Nuevo Tópico</h2>
+        <form id="createTopicForm" class="create-topic-form">
+            <input type="text" id="topicTitle" placeholder="Título del Tópico" required>
+            <textarea id="topicMessage" placeholder="Mensaje del Tópico" rows="5" required></textarea>
+            <button type="submit">Publicar Tópico</button>
+        </form>
+        <p id="create-topic-message"></p>
+    </div>
+
+    <!-- Contenedor para listar tópicos (ya existente) -->
+    <div class="container">
+        <h2>Tópicos Recientes</h2>
+        <div id="topics-list">
+            <p>Cargando tópicos...</p>
+        </div>
+    </div>
+    
+    <button class="logout-button" id="logoutButton">Cerrar Sesión</button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
